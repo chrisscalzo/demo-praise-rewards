@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "appId": "b856a470-b789-431e-8c7c-a15c6e453a85",
+  "appDisplayName": "Praise & Rewards v2",
+  "region": "prod",
+  "environmentId": "6bf13696-cdcb-efc0-98be-7f9f46e9b70f",
+  "description": "Peer recognition and rewards for retail environments",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "689ab54a-d74b-4e17-8b9f-4ee69a8c7530": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "displayName": "Microsoft Dataverse",
+      "dataSources": [
+        "commondataserviceforapps"
+      ],
+      "authenticationType": "Oauth",
+      "dataSets": {}
+    }
+  },
+  "databaseReferences": {}
+}

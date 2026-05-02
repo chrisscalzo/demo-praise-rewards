@@ -1,0 +1,20 @@
+{
+  "publisherPrefix": "pr_",
+  "logicalName": "pr_rewardcatalog",
+  "displayName": "Reward Catalog",
+  "displayCollectionName": "Reward Catalog",
+  "description": "Reward SKUs (gift cards, experiences, etc.) that can be attached to a praise.",
+  "ownershipType": "UserOwned",
+  "primaryNameAttribute": {
+    "logicalName": "pr_name",
+    "displayName": "Name",
+    "maxLength": 100,
+    "required": true
+  },
+  "attributes": [
+    { "logicalName": "pr_valueusd", "displayName": "Value (USD)", "type": "Money", "min": 0, "max": 10000, "precision": 2, "required": true },
+    { "logicalName": "pr_description", "displayName": "Description", "type": "Memo", "maxLength": 2000, "required": false },
+    { "logicalName": "pr_imageurl", "displayName": "Image URL", "type": "String", "format": "Url", "maxLength": 500, "required": false },
+    { "logicalName": "pr_active", "displayName": "Active", "type": "Boolean", "default": true, "required": true }
+  ]
+}

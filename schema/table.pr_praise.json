@@ -1,0 +1,39 @@
+{
+  "publisherPrefix": "pr_",
+  "logicalName": "pr_praise",
+  "displayName": "Praise",
+  "displayCollectionName": "Praise",
+  "description": "Peer recognition record. Optionally attaches a reward SKU.",
+  "ownershipType": "UserOwned",
+  "primaryNameAttribute": {
+    "logicalName": "pr_name",
+    "displayName": "Title",
+    "maxLength": 200,
+    "required": true,
+    "comment": "Auto-formatted on create as '<sender> -> <recipient>'."
+  },
+  "attributes": [
+    { "logicalName": "pr_message", "displayName": "Message", "type": "Memo", "maxLength": 4000, "required": true },
+    { "logicalName": "pr_category", "displayName": "Category", "type": "Picklist", "globalOptionSet": "pr_praisecategory", "required": true },
+    { "logicalName": "pr_status", "displayName": "Status", "type": "Picklist", "required": true,
+      "options": [
+        { "value": 100000000, "label": "Pending" },
+        { "value": 100000001, "label": "Approved" },
+        { "value": 100000002, "label": "Auto-Approved" },
+        { "value": 100000003, "label": "Rejected" },
+        { "value": 100000004, "label": "Delivered" }
+      ],
+      "default": 100000002
+    },
+    { "logicalName": "pr_period", "displayName": "Period (yyyy-mm)", "type": "String", "maxLength": 7, "required": true,
+      "comment": "Used for budget bucketing." },
+    { "logicalName": "pr_rewardvaluesnapshotusd", "displayName": "Reward Value Snapshot (USD)", "type": "Money", "precision": 2, "required": false,
+      "comment": "Denormalized at submit time so budget math is cheap and historically accurate." }
+  ],
+  "lookups": [
+    { "logicalName": "pr_senderid", "displayName": "Sender", "targetEntity": "systemuser", "required": true },
+    { "logicalName": "pr_recipientid", "displayName": "Recipient", "targetEntity": "systemuser", "required": true },
+    { "logicalName": "pr_approverid", "displayName": "Approver", "targetEntity": "systemuser", "required": false },
+    { "logicalName": "pr_rewardid", "displayName": "Reward", "targetEntity": "pr_rewardcatalog", "required": false }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.1",
+  "id": "70223c18-e056-4dad-ad17-345c627bf252",
+  "developer": {
+    "name": "Microsoft Demo",
+    "websiteUrl": "https://www.microsoft.com",
+    "privacyUrl": "https://www.microsoft.com/privacy",
+    "termsOfUseUrl": "https://www.microsoft.com/servicesagreement"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Praise & Rewards",
+    "full": "Praise & Rewards — Peer Recognition"
+  },
+  "description": {
+    "short": "Recognize great work and reward what matters.",
+    "full": "Peer recognition and rewards experience for frontline teams built on Power Apps and Dataverse. Give praise, attach rewards, track approvals, and view team insights — all inside Teams."
+  },
+  "accentColor": "#00126B",
+  "staticTabs": [
+    {
+      "entityId": "praise-rewards-home",
+      "name": "Praise & Rewards",
+      "contentUrl": "https://apps.powerapps.com/play/e/6bf13696-cdcb-efc0-98be-7f9f46e9b70f/a/b856a470-b789-431e-8c7c-a15c6e453a85?tenantId=2540c676-79f2-4c66-894b-0a60644507f0&source=teamstab&hidenavbar=true&skipappmetadata=true",
+      "websiteUrl": "https://apps.powerapps.com/play/e/6bf13696-cdcb-efc0-98be-7f9f46e9b70f/a/b856a470-b789-431e-8c7c-a15c6e453a85?tenantId=2540c676-79f2-4c66-894b-0a60644507f0",
+      "scopes": ["personal"]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "webApplicationInfo": {
+    "id": "b856a470-b789-431e-8c7c-a15c6e453a85",
+    "resource": "https://apps.powerapps.com"
+  },
+  "validDomains": [
+    "apps.powerapps.com",
+    "*.powerapps.com",
+    "*.powerplatform.com",
+    "*.powerplatformusercontent.com",
+    "*.environment.api.powerplatformusercontent.com",
+    "*.dynamics.com",
+    "*.microsoft.com",
+    "*.office.com",
+    "*.office365.com",
+    "*.sharepoint.com",
+    "*.azureedge.net",
+    "*.azure.com",
+    "*.live.com",
+    "login.microsoftonline.com"
+  ]
+}

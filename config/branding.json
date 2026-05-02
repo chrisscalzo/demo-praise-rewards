@@ -1,0 +1,9 @@
+{
+  "appName": "Praise & Rewards",
+  "tagline": "Recognize great work. Reward what matters.",
+  "primaryColor": "#00126b",
+  "perManagerMonthlyBudgetUSD": 500,
+  "autoApproveThresholdUSD": 20,
+  "currency": "USD",
+  "categoriesOptionSetName": "pr_praisecategory"
+}

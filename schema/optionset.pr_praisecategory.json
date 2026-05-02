@@ -1,0 +1,15 @@
+{
+  "publisherPrefix": "pr_",
+  "name": "pr_praisecategory",
+  "displayName": "Praise Category",
+  "description": "Categories of recognition awarded in the Praise & Rewards app.",
+  "isGlobal": true,
+  "options": [
+    { "value": 100000000, "label": "Teamwork" },
+    { "value": 100000001, "label": "Store Innovation" },
+    { "value": 100000002, "label": "Guest Experience" },
+    { "value": 100000003, "label": "Leadership" },
+    { "value": 100000004, "label": "Goes the Extra Mile" },
+    { "value": 100000005, "label": "Brand Ambassador" }
+  ]
+}

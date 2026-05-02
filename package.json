@@ -1,0 +1,35 @@
+{
+  "name": "demo-praise-rewards",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Power Apps code app: peer recognition + optional monetary rewards on Dataverse.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@microsoft/power-apps": "^1.0.3",
+    "@fluentui/react-components": "^9.54.0",
+    "@fluentui/react-icons": "^2.0.260",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@microsoft/power-apps-vite": "^1.0.2",
+    "@types/node": "^24.6.0",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.7",
+    "vitest": "^3.2.1",
+    "jsdom": "^26.1.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/jest-dom": "^6.6.3"
+  }
+}
