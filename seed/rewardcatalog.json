@@ -1,0 +1,10 @@
+[
+  { "name": "Crew Coffee Run",        "valueUSD": 10,  "description": "Grab coffees for the whole shift — your treat, Gap's bill.", "imageUrl": "https://placehold.co/200x200?text=Coffee", "active": true },
+  { "name": "Gap Gift Card $25",      "valueUSD": 25,  "description": "$25 Gap gift card — shop the latest styles on us.", "imageUrl": "https://placehold.co/200x200?text=Gap+%2425", "active": true },
+  { "name": "Merch Credit",           "valueUSD": 30,  "description": "Extra $30 merchandise credit on top of your standard employee discount.", "imageUrl": "https://placehold.co/200x200?text=Merch", "active": true },
+  { "name": "Team Lunch",             "valueUSD": 40,  "description": "Catered lunch for your shift crew — pizza, subs, whatever the team wants.", "imageUrl": "https://placehold.co/200x200?text=Lunch", "active": true },
+  { "name": "Gap Gift Card $50",      "valueUSD": 50,  "description": "$50 Gap gift card — a full outfit on us.", "imageUrl": "https://placehold.co/200x200?text=Gap+%2450", "active": true },
+  { "name": "Style Session",          "valueUSD": 75,  "description": "One-on-one styling session with our visual team plus $50 in merchandise credit.", "imageUrl": "https://placehold.co/200x200?text=Style", "active": true },
+  { "name": "Wellness Day",           "valueUSD": 75,  "description": "A day off + $75 spa or fitness voucher. You've earned the rest.", "imageUrl": "https://placehold.co/200x200?text=Wellness", "active": true },
+  { "name": "Gap HQ Experience",      "valueUSD": 100, "description": "VIP invite to a Gap HQ brand event, seasonal preview, or store-leader offsite.", "imageUrl": "https://placehold.co/200x200?text=HQ", "active": true }
+]

@@ -23,5 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+
 # Claude Code
 .claude/settings.local.json

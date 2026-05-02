@@ -1,0 +1,130 @@
+<#
+.SYNOPSIS
+  Idempotent Azure provisioning for the Praise & Rewards demo.
+
+.DESCRIPTION
+  Creates (or echoes "already exists" for) the resource group, Static Web App,
+  Application Insights, and Entra ID app registration that backs MSAL auth
+  against Dataverse. Read-only checks first; you can run the script multiple
+  times safely.
+
+  IMPORTANT: this script does NOT switch subscriptions or call az login.
+  Chris is already signed in to the demo subscription — we just echo it.
+
+  Run with -DryRun to show the az commands without executing them.
+
+.EXAMPLE
+  .\provision.ps1 -DryRun
+  .\provision.ps1
+#>
+[CmdletBinding()]
+param(
+    [switch]$DryRun,
+    [string]$ResourceGroup     = 'rg-praise-and-rewards-demo',
+    [string]$Location          = 'eastus',
+    [string]$StaticWebAppName  = 'swa-praise-and-rewards-demo',
+    [string]$AppInsightsName   = 'appi-praise-and-rewards-demo',
+    [string]$AppRegName        = 'app-praise-and-rewards-demo',
+    [string]$DataverseUrl      = 'https://orga8554bcf.crm.dynamics.com/'
+)
+
+$ErrorActionPreference = 'Stop'
+$tags = @('demo=true', 'demoFolder=praise-and-rewards-demo', 'owner=chris')
+
+function Test-Az {
+    try { az --version *> $null; return $true } catch { return $false }
+}
+
+function Invoke-Az {
+    param([string[]]$Args)
+    $line = "az $($Args -join ' ')"
+    if ($DryRun) { Write-Host "[dry-run] $line" -ForegroundColor Yellow; return $null }
+    Write-Host "  -> $line" -ForegroundColor DarkGray
+    return (& az @Args)
+}
+
+if (-not (Test-Az)) {
+    throw "az CLI not found. Install from https://aka.ms/installazurecli"
+}
+
+# 1. Echo current subscription (do NOT switch).
+$sub = az account show -o json 2>$null | ConvertFrom-Json
+if (-not $sub) { throw "Not signed in. Run 'az login' first (Chris: should already be signed in)." }
+Write-Host "Subscription: $($sub.name) ($($sub.id))" -ForegroundColor Cyan
+Write-Host "Tenant:       $($sub.tenantId)" -ForegroundColor Cyan
+Write-Host "User:         $($sub.user.name)" -ForegroundColor Cyan
+Write-Host ''
+
+# 2. Resource group (read-only check first).
+$rgExists = az group exists --name $ResourceGroup
+if ($rgExists -eq 'true') {
+    Write-Host "[exists] Resource group $ResourceGroup" -ForegroundColor Green
+} else {
+    Write-Host "[create] Resource group $ResourceGroup ($Location)" -ForegroundColor Yellow
+    Invoke-Az @('group','create','--name',$ResourceGroup,'--location',$Location,'--tags',$tags) | Out-Null
+}
+
+# 3. Application Insights.
+$aiExisting = az monitor app-insights component show -g $ResourceGroup -a $AppInsightsName -o json 2>$null
+if ($aiExisting) {
+    Write-Host "[exists] App Insights $AppInsightsName" -ForegroundColor Green
+} else {
+    Write-Host "[create] App Insights $AppInsightsName" -ForegroundColor Yellow
+    Invoke-Az @('monitor','app-insights','component','create','-g',$ResourceGroup,'-a',$AppInsightsName,'-l',$Location,'--tags',$tags) | Out-Null
+}
+$aiConnString = (az monitor app-insights component show -g $ResourceGroup -a $AppInsightsName --query connectionString -o tsv 2>$null)
+
+# 4. Static Web App (Free tier, no GitHub repo wired — manual upload from /dist).
+$swaExisting = az staticwebapp show -g $ResourceGroup -n $StaticWebAppName -o json 2>$null
+if ($swaExisting) {
+    Write-Host "[exists] Static Web App $StaticWebAppName" -ForegroundColor Green
+} else {
+    Write-Host "[create] Static Web App $StaticWebAppName" -ForegroundColor Yellow
+    Invoke-Az @('staticwebapp','create','-g',$ResourceGroup,'-n',$StaticWebAppName,'-l',$Location,'--sku','Free','--tags',$tags) | Out-Null
+}
+$swaHost = (az staticwebapp show -g $ResourceGroup -n $StaticWebAppName --query defaultHostname -o tsv 2>$null)
+$swaUrl  = if ($swaHost) { "https://$swaHost" } else { '' }
+
+# 5. App registration (multi-tenant, SPA redirect).
+$existingApp = az ad app list --display-name $AppRegName --query "[0]" -o json 2>$null | ConvertFrom-Json
+if ($existingApp) {
+    Write-Host "[exists] App registration $AppRegName ($($existingApp.appId))" -ForegroundColor Green
+    $clientId = $existingApp.appId
+} else {
+    Write-Host "[create] App registration $AppRegName" -ForegroundColor Yellow
+    $redirects = @('http://localhost:5173')
+    if ($swaUrl) { $redirects += $swaUrl }
+    $created = Invoke-Az @('ad','app','create','--display-name',$AppRegName,'--sign-in-audience','AzureADMultipleOrgs')
+    if (-not $DryRun) {
+        $createdObj = $created | ConvertFrom-Json
+        $clientId = $createdObj.appId
+        # Configure SPA redirect URIs (PATCH via az rest)
+        $redirectJson = (@{ spa = @{ redirectUris = $redirects } } | ConvertTo-Json -Compress)
+        Invoke-Az @('rest','--method','PATCH','--uri',"https://graph.microsoft.com/v1.0/applications/$($createdObj.id)",'--headers','Content-Type=application/json','--body',$redirectJson) | Out-Null
+    }
+}
+
+# 6. Emit .env.local.example (root) populated with what we know.
+$envPath = Join-Path $PSScriptRoot '..' '.env.local.example'
+$envBody = @"
+# Generated by infra/provision.ps1 — copy to .env.local before running ``npm run dev``.
+VITE_DATAVERSE_URL=$DataverseUrl
+VITE_TENANT_ID=$($sub.tenantId)
+VITE_CLIENT_ID=$clientId
+VITE_APP_INSIGHTS_CONNECTION_STRING=$aiConnString
+"@
+if ($DryRun) {
+    Write-Host "[dry-run] would write $envPath" -ForegroundColor Yellow
+} else {
+    Set-Content -Path $envPath -Value $envBody -Encoding UTF8
+    Write-Host "Wrote $envPath" -ForegroundColor Green
+}
+
+Write-Host ""
+Write-Host "Provisioning summary:" -ForegroundColor Cyan
+Write-Host "  Resource group: $ResourceGroup"
+Write-Host "  Static Web App: $StaticWebAppName ($swaUrl)"
+Write-Host "  App Insights:   $AppInsightsName"
+Write-Host "  App reg:        $AppRegName ($clientId)"
+Write-Host ""
+Write-Host "Next: cp .env.local.example .env.local; npm install; npm run dev" -ForegroundColor Cyan

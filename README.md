@@ -56,6 +56,19 @@ demo-praise-rewards/
 │   └── components/
 │       └── PraiseCard.tsx    # Shared praise display card
 ├── schema/                   # Dataverse table & option set definitions
+├── scripts/                  # Python: Dataverse table creation & data seeding
+│   ├── _common.py            # Shared auth (MSAL device-code) & HTTP helpers
+│   ├── requirements.txt      # msal, requests, python-dotenv
+│   ├── setup_dataverse_optionset.py
+│   ├── setup_dataverse_rewardcatalog.py
+│   ├── setup_dataverse_praise.py
+│   ├── seed_rewardcatalog.py # Upsert reward catalog SKUs
+│   └── seed_praise.py        # Seed ~50 historical praise records
+├── seed/                     # JSON data files for seeding
+│   ├── rewardcatalog.json    # 8 reward SKUs ($10–$100)
+│   └── praise.json           # ~50 praise records with user placeholders
+├── infra/
+│   └── provision.ps1         # Azure resource provisioning (idempotent)
 ├── config/
 │   └── branding.json         # App name, budget, colors, thresholds
 ├── teams-app/                # Teams deployment package
@@ -159,6 +172,66 @@ npm run build && pac code push
 | 4 | Leadership |
 | 5 | Safety |
 | 6 | Going Above & Beyond |
+
+---
+
+## 🗄️ Dataverse Setup & Seeding
+
+Python scripts in `scripts/` create tables, option sets, and seed data using the Dataverse Web API with MSAL device-code auth.
+
+### Prerequisites
+
+```bash
+# Create a virtual environment (one time)
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate   # macOS/Linux
+
+pip install -r scripts/requirements.txt
+```
+
+### Create Tables (idempotent — safe to re-run)
+
+Run in order:
+
+```bash
+python scripts/setup_dataverse_optionset.py       # Global option set: pr_praisecategory
+python scripts/setup_dataverse_rewardcatalog.py    # Table: pr_rewardcatalog
+python scripts/setup_dataverse_praise.py           # Table: pr_praise (with lookups)
+```
+
+Each script uses MSAL device-code flow — it will print a URL and code to authenticate in your browser.
+
+### Seed Data
+
+```bash
+python scripts/seed_rewardcatalog.py   # Upsert 8 reward SKUs ($10–$100)
+python scripts/seed_praise.py          # Insert ~50 praise records
+```
+
+The praise seeder resolves `USER_n` placeholders to real `systemuser` GUIDs by querying enabled users in the environment.
+
+### Environment Variables (optional)
+
+Scripts default to the demo environment. Override with a `.env.local` file or environment variables:
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `DATAVERSE_URL` | `https://orga8554bcf.crm.dynamics.com/` | Dataverse instance URL |
+| `TENANT_ID` | `2540c676-79f2-...` | Azure AD tenant ID |
+| `CLIENT_ID` | `57c585fe-a4cf-...` | App registration client ID |
+| `DV_ACCESS_TOKEN` | — | Pre-acquired token (skips device-code flow) |
+
+---
+
+## 🏢 Azure Infrastructure
+
+`infra/provision.ps1` creates Azure resources (resource group, Static Web App, App Insights, app registration) idempotently:
+
+```powershell
+.\infra\provision.ps1           # Create resources
+.\infra\provision.ps1 -DryRun   # Preview commands without executing
+```
 
 ---
 
