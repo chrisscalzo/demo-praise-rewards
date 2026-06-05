@@ -84,7 +84,7 @@ const CATEGORY_BY_VALUE: Record<number, Omit<CategoryConfig, 'value' | 'label'>>
     iconBg: '#00695C',
     glowColor: '#80CBC4',
     Icon: StarRegular,
-    tagline: 'Gap through and through',
+    tagline: 'Contoso through and through',
   },
 };
 
@@ -142,7 +142,7 @@ const REWARD_VISUAL_MAP: Array<{ keywords: string[] } & RewardVisual> = [
     glowColor: '#4DD0E1',
   },
   {
-    keywords: ['marketplace', 'shop', 'shopping', 'mall', 'store', 'gap gift', 'gift card', 'merch', 'credit', 'spree'],
+    keywords: ['marketplace', 'shop', 'shopping', 'mall', 'store', 'contoso gift', 'gift card', 'merch', 'credit', 'spree'],
     Icon: ShoppingBagRegular,
     gradient: 'linear-gradient(135deg, #5E35B1 0%, #311B92 100%)',
     pastel: '#EDE7F6',

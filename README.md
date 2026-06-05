@@ -207,9 +207,22 @@ Each script uses MSAL device-code flow — it will print a URL and code to authe
 ```bash
 python scripts/seed_rewardcatalog.py   # Upsert 8 reward SKUs ($10–$100)
 python scripts/seed_praise.py          # Insert ~50 praise records
+python scripts/seed_praise.py --idempotent  # Safe re-run: skips already-seeded praise records
 ```
 
 The praise seeder resolves `USER_n` placeholders to real `systemuser` GUIDs by querying enabled users in the environment.
+
+Supported placeholder formats in `seed/praise.json`:
+
+- `USER_n` → nth enabled user
+- `USER_MANAGER_n` → legacy alias of `USER_n` (preserved for existing data)
+- `EMAIL:user@contoso.com` → exact user by internal email
+- `MANAGER_OF:user@contoso.com` → manager of that exact user
+
+Example for persona-specific data:
+
+- `"senderPlaceholder": "EMAIL:AllanD@M365x17959284.OnMicrosoft.com"`
+- `"approverPlaceholder": "MANAGER_OF:AllanD@M365x17959284.OnMicrosoft.com"`
 
 ### Environment Variables (optional)
 

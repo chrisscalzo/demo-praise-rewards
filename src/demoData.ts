@@ -8,25 +8,25 @@ import type { Praise, Reward, SystemUser } from './dataverse';
 import { PRAISE_STATUS } from './branding';
 
 export const DEMO_USERS: SystemUser[] = [
-  { systemuserid: 'u1', fullname: 'Marcus Williams',  internalemailaddress: 'marcus.williams@gap.demo',  jobtitle: 'Floor Associate',        _parentsystemuserid_value: 'u4' },
-  { systemuserid: 'u2', fullname: 'Priya Kapoor',     internalemailaddress: 'priya.kapoor@gap.demo',     jobtitle: 'Visual Merchandiser',    _parentsystemuserid_value: 'u4' },
-  { systemuserid: 'u3', fullname: 'Jordan Lee',       internalemailaddress: 'jordan.lee@gap.demo',       jobtitle: 'Stock Associate',        _parentsystemuserid_value: 'u5' },
-  { systemuserid: 'u4', fullname: 'Sam Williams',     internalemailaddress: 'sam.williams@gap.demo',     jobtitle: 'Shift Lead',             _parentsystemuserid_value: 'u5' },
-  { systemuserid: 'u5', fullname: 'Robin Torres',     internalemailaddress: 'robin.torres@gap.demo',     jobtitle: 'Asst. Store Manager',    _parentsystemuserid_value: 'u6' },
-  { systemuserid: 'u6', fullname: 'Morgan Hayes',     internalemailaddress: 'morgan.hayes@gap.demo',     jobtitle: 'Store Manager',          _parentsystemuserid_value: null },
-  { systemuserid: 'u7', fullname: 'DeShawn Mitchell', internalemailaddress: 'deshawn.mitchell@gap.demo', jobtitle: 'Floor Associate',        _parentsystemuserid_value: 'u4' },
-  { systemuserid: 'u8', fullname: 'Aisha Roberts',    internalemailaddress: 'aisha.roberts@gap.demo',    jobtitle: 'Floor Lead',             _parentsystemuserid_value: 'u4' },
+  { systemuserid: 'u1', fullname: 'Marcus Williams',  internalemailaddress: 'marcus.williams@contoso.demo',  jobtitle: 'Floor Associate',        _parentsystemuserid_value: 'u4' },
+  { systemuserid: 'u2', fullname: 'Priya Kapoor',     internalemailaddress: 'priya.kapoor@contoso.demo',     jobtitle: 'Visual Merchandiser',    _parentsystemuserid_value: 'u4' },
+  { systemuserid: 'u3', fullname: 'Jordan Lee',       internalemailaddress: 'jordan.lee@contoso.demo',       jobtitle: 'Stock Associate',        _parentsystemuserid_value: 'u5' },
+  { systemuserid: 'u4', fullname: 'Sam Williams',     internalemailaddress: 'sam.williams@contoso.demo',     jobtitle: 'Shift Lead',             _parentsystemuserid_value: 'u5' },
+  { systemuserid: 'u5', fullname: 'Robin Torres',     internalemailaddress: 'robin.torres@contoso.demo',     jobtitle: 'Asst. Store Manager',    _parentsystemuserid_value: 'u6' },
+  { systemuserid: 'u6', fullname: 'Morgan Hayes',     internalemailaddress: 'morgan.hayes@contoso.demo',     jobtitle: 'Store Manager',          _parentsystemuserid_value: null },
+  { systemuserid: 'u7', fullname: 'DeShawn Mitchell', internalemailaddress: 'deshawn.mitchell@contoso.demo', jobtitle: 'Floor Associate',        _parentsystemuserid_value: 'u4' },
+  { systemuserid: 'u8', fullname: 'Aisha Roberts',    internalemailaddress: 'aisha.roberts@contoso.demo',    jobtitle: 'Floor Lead',             _parentsystemuserid_value: 'u4' },
 ];
 
 export const DEMO_REWARDS: Reward[] = [
-  { pr_rewardcatalogid: 'r1', pr_name: 'Crew Coffee Run',   pr_valueusd: 10,  pr_active: true, pr_description: 'Grab coffees for the whole shift — your treat, Gap\'s bill.', pr_imageurl: 'https://placehold.co/200x200?text=Coffee' },
-  { pr_rewardcatalogid: 'r2', pr_name: 'Gap Gift Card $25', pr_valueusd: 25,  pr_active: true, pr_description: '$25 Gap gift card — shop the latest styles on us.', pr_imageurl: 'https://placehold.co/200x200?text=Gap+%2425' },
+  { pr_rewardcatalogid: 'r1', pr_name: 'Crew Coffee Run',   pr_valueusd: 10,  pr_active: true, pr_description: 'Grab coffees for the whole shift — your treat, Contoso\'s bill.', pr_imageurl: 'https://placehold.co/200x200?text=Coffee' },
+  { pr_rewardcatalogid: 'r2', pr_name: 'Contoso Gift Card $25', pr_valueusd: 25,  pr_active: true, pr_description: '$25 Contoso gift card — shop the latest styles on us.', pr_imageurl: 'https://placehold.co/200x200?text=Contoso+%2425' },
   { pr_rewardcatalogid: 'r3', pr_name: 'Merch Credit',      pr_valueusd: 30,  pr_active: true, pr_description: 'Extra $30 merchandise credit on top of your standard employee discount.', pr_imageurl: 'https://placehold.co/200x200?text=Merch' },
   { pr_rewardcatalogid: 'r4', pr_name: 'Team Lunch',        pr_valueusd: 40,  pr_active: true, pr_description: 'Catered lunch for your shift crew — pizza, subs, whatever the team wants.', pr_imageurl: 'https://placehold.co/200x200?text=Lunch' },
-  { pr_rewardcatalogid: 'r5', pr_name: 'Gap Gift Card $50', pr_valueusd: 50,  pr_active: true, pr_description: '$50 Gap gift card — a full outfit on us.', pr_imageurl: 'https://placehold.co/200x200?text=Gap+%2450' },
+  { pr_rewardcatalogid: 'r5', pr_name: 'Contoso Gift Card $50', pr_valueusd: 50,  pr_active: true, pr_description: '$50 Contoso gift card — a full outfit on us.', pr_imageurl: 'https://placehold.co/200x200?text=Contoso+%2450' },
   { pr_rewardcatalogid: 'r6', pr_name: 'Style Session',     pr_valueusd: 75,  pr_active: true, pr_description: 'One-on-one styling session with our visual team plus $50 in merchandise credit.', pr_imageurl: 'https://placehold.co/200x200?text=Style' },
   { pr_rewardcatalogid: 'r7', pr_name: 'Wellness Day',      pr_valueusd: 75,  pr_active: true, pr_description: 'A day off + $75 spa or fitness voucher. You\'ve earned the rest.', pr_imageurl: 'https://placehold.co/200x200?text=Wellness' },
-  { pr_rewardcatalogid: 'r8', pr_name: 'Gap HQ Experience', pr_valueusd: 100, pr_active: true, pr_description: 'VIP invite to a Gap HQ brand event, seasonal preview, or store-leader offsite.', pr_imageurl: 'https://placehold.co/200x200?text=HQ' },
+  { pr_rewardcatalogid: 'r8', pr_name: 'Contoso HQ Experience', pr_valueusd: 100, pr_active: true, pr_description: 'VIP invite to a Contoso HQ brand event, seasonal preview, or store-leader offsite.', pr_imageurl: 'https://placehold.co/200x200?text=HQ' },
 ];
 
 export const ME_ID = 'u4';
@@ -77,22 +77,22 @@ function buildPraise(args: {
   };
 }
 
-// Hand-tuned demo dataset for The Gap retail demo.
+// Hand-tuned demo dataset for Contoso retail demo.
 // User indices (0-based into DEMO_USERS): 0=Marcus, 1=Priya, 2=Jordan, 3=Sam(ME),
 // 4=Robin, 5=Morgan, 6=DeShawn, 7=Aisha.
-// Reward indices (0-based into DEMO_REWARDS): 0=Crew Coffee $10, 1=Gap Gift Card $25,
-// 2=Merch Credit $30, 3=Team Lunch $40, 4=Gap Gift Card $50, 5=Style Session $75,
-// 6=Wellness Day $75, 7=Gap HQ Experience $100.
+// Reward indices (0-based into DEMO_REWARDS): 0=Crew Coffee $10, 1=Contoso Gift Card $25,
+// 2=Merch Credit $30, 3=Team Lunch $40, 4=Contoso Gift Card $50, 5=Style Session $75,
+// 6=Wellness Day $75, 7=Contoso HQ Experience $100.
 // Sam (u4) is ME_ID. Users 0,1,6,7 report to Sam → their high-value praises queue to Sam.
 const PRAISE_SEEDS: Array<Parameters<typeof buildPraise>[0]> = [
   // ===== Pending approvals for Sam (u4, Shift Lead) =====
   {
-    id: 'p1', senderIdx: 0, recipientIdx: 6, rewardIdx: 4, // Marcus -> DeShawn, Gap Gift Card $50
+    id: 'p1', senderIdx: 0, recipientIdx: 6, rewardIdx: 4, // Marcus -> DeShawn, Contoso Gift Card $50
     category: cats[2], status: PRAISE_STATUS.Pending, daysAgo: 0,
     message: 'That guest came back asking specifically for you. You turned a messy return into a five-star review.',
   },
   {
-    id: 'p2', senderIdx: 1, recipientIdx: 7, rewardIdx: 1, // Priya -> Aisha, Gap Gift Card $25
+    id: 'p2', senderIdx: 1, recipientIdx: 7, rewardIdx: 1, // Priya -> Aisha, Contoso Gift Card $25
     category: cats[1], status: PRAISE_STATUS.Pending, daysAgo: 1,
     message: 'You rebuilt the denim wall mid-shift and sell-through jumped 30% by close. Guests kept touching it.',
   },
@@ -107,7 +107,7 @@ const PRAISE_SEEDS: Array<Parameters<typeof buildPraise>[0]> = [
     message: 'Your spring floor set looked like it came straight out of the brand look book. Three guests photographed the window.',
   },
   {
-    id: 'p5', senderIdx: 0, recipientIdx: 7, rewardIdx: 7, // Marcus -> Aisha, Gap HQ Experience $100
+    id: 'p5', senderIdx: 0, recipientIdx: 7, rewardIdx: 7, // Marcus -> Aisha, Contoso HQ Experience $100
     category: cats[3], status: PRAISE_STATUS.Pending, daysAgo: 3,
     message: 'You ran the floor during the DM walkthrough and the feedback was outstanding. Real leadership.',
   },
@@ -116,7 +116,7 @@ const PRAISE_SEEDS: Array<Parameters<typeof buildPraise>[0]> = [
   {
     id: 'p6', senderIdx: 3, recipientIdx: 0, rewardIdx: 0, // Sam -> Marcus, Crew Coffee $10
     category: cats[5], status: PRAISE_STATUS.AutoApproved, daysAgo: 0,
-    message: 'You held a hostile guest interaction with complete composure and turned it into a positive outcome. That\'s Gap.',
+    message: 'You held a hostile guest interaction with complete composure and turned it into a positive outcome. That\'s Contoso.',
   },
   {
     id: 'p7', senderIdx: 3, recipientIdx: 1, rewardIdx: 0, // Sam -> Priya, Crew Coffee $10
@@ -129,7 +129,7 @@ const PRAISE_SEEDS: Array<Parameters<typeof buildPraise>[0]> = [
     message: 'You spotted the shrinkage discrepancy before the district audit. Eagle eyes and cool head.',
   },
   {
-    id: 'p9', senderIdx: 4, recipientIdx: 2, rewardIdx: 1, // Robin -> Jordan, Gap Gift Card $25
+    id: 'p9', senderIdx: 4, recipientIdx: 2, rewardIdx: 1, // Robin -> Jordan, Contoso Gift Card $25
     category: cats[1], status: PRAISE_STATUS.Approved, daysAgo: 4,
     message: 'Your idea to re-sequence the clearance rack by size cut fitting room trips in half. Simple, big result.',
   },
@@ -149,7 +149,7 @@ const PRAISE_SEEDS: Array<Parameters<typeof buildPraise>[0]> = [
     message: 'You noticed the fitting room call light had been on 8 minutes and acted before anyone else saw it.',
   },
   {
-    id: 'p13', senderIdx: 7, recipientIdx: 0, rewardIdx: 1, // Aisha -> Marcus, Gap Gift Card $25
+    id: 'p13', senderIdx: 7, recipientIdx: 0, rewardIdx: 1, // Aisha -> Marcus, Contoso Gift Card $25
     category: cats[5], status: PRAISE_STATUS.Delivered, daysAgo: 8,
     message: 'You closed a $420 denim purchase by listening to exactly what the guest needed. Style sense AND sales sense.',
   },
@@ -159,7 +159,7 @@ const PRAISE_SEEDS: Array<Parameters<typeof buildPraise>[0]> = [
     message: 'You coordinated the entire truck unload, sorted by section, got everything to the floor, AND closed on time.',
   },
   {
-    id: 'p15', senderIdx: 4, recipientIdx: 3, rewardIdx: 4, // Robin -> Sam, Gap Gift Card $50
+    id: 'p15', senderIdx: 4, recipientIdx: 3, rewardIdx: 4, // Robin -> Sam, Contoso Gift Card $50
     category: cats[3], status: PRAISE_STATUS.Approved, daysAgo: 11,
     message: 'Your 1:1s with the floor team have changed how they think about guest-first service. That\'s coaching.',
   },
@@ -179,7 +179,7 @@ const PRAISE_SEEDS: Array<Parameters<typeof buildPraise>[0]> = [
     message: 'Your new arrivals display stopped traffic outside the store. Three guests mentioned it before saying hello.',
   },
   {
-    id: 'p19', senderIdx: 2, recipientIdx: 1, rewardIdx: 1, // Jordan -> Priya, Gap Gift Card $25
+    id: 'p19', senderIdx: 2, recipientIdx: 1, rewardIdx: 1, // Jordan -> Priya, Contoso Gift Card $25
     category: cats[2], status: PRAISE_STATUS.Approved, daysAgo: 18,
     message: 'You held a hostile guest interaction with patience and turned it into a five-star comment card.',
   },
